@@ -7,6 +7,8 @@ The shopper enters a pincode and sees which nearby stores have the product in st
 - Works with Magento Open Source / Adobe Commerce **2.4.6 – 2.4.9** (PHP 8.2 – 8.4)
 - No database tables, no cron, no changes to checkout
 
+**Setting it up? Follow [STEPS.md](STEPS.md)** — numbered steps for the website team and the OneShell team.
+
 ![Check availability popup](docs/popup.png)
 
 ---
@@ -55,8 +57,8 @@ If the SKUs differ, the check will say "not in stock".
 
 ### Option A — copy into `app/code` (simplest)
 
-1. Download this repository (or the release zip).
-2. Copy the files to your Magento folder:
+1. Download the release zip from [Releases](https://github.com/OneShellSolutions/MagentoStockCheck/releases) (or this repository).
+2. Unzip into your Magento folder so the files are here:
    ```
    app/code/OneShell/StockCheck/
    ├── registration.php
