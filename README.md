@@ -7,6 +7,8 @@ The shopper enters a pincode and sees which nearby stores have the product in st
 - Works with Magento Open Source / Adobe Commerce **2.4.6 – 2.4.9** (PHP 8.2 – 8.4)
 - No database tables, no cron, no changes to checkout
 
+![Check availability popup](docs/popup.png)
+
 ---
 
 ## How it works
