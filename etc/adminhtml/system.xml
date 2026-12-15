@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="oneshell" translate="label" sortOrder="900">
+            <label>OneShell</label>
+        </tab>
+        <section id="oneshell_stockcheck" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Stock Check</label>
+            <tab>oneshell</tab>
+            <resource>OneShell_StockCheck::config</resource>
+            <group id="general" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Pincode Stock Check</label>
+                <comment>Shows a "Check availability" button on product pages. Stock comes live from your OneShell POS stores.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="account_id" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1">
+                    <label>Account ID</label>
+                    <comment>Given by OneShell.</comment>
+                    <validate>required-entry</validate>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="secret_key" translate="label comment" type="obscure" sortOrder="30" showInDefault="1" showInWebsite="1">
+                    <label>Secret Key</label>
+                    <comment>Given by OneShell. Stored encrypted and used only on this server; it is never sent to the browser.</comment>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <validate>required-entry</validate>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="api_url" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1">
+                    <label>OneShell API URL</label>
+                    <comment>Leave as https://api.oneshell.in unless OneShell asks you to change it (testing: https://apiqa.oneshell.in).</comment>
+                    <validate>validate-url</validate>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="button_label" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Button Text</label>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+                <field id="link_ttl" translate="label comment" type="text" sortOrder="60" showInDefault="1" showInWebsite="1">
+                    <label>Popup Link Life (minutes)</label>
+                    <comment>How long one opened popup keeps working. 5 to 60. Default 30.</comment>
+                    <validate>validate-digits validate-digits-range digits-range-5-60</validate>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

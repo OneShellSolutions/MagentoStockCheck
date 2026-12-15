@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- Lets the product page show the OneShell popup in an iframe when Content Security Policy is enforced. -->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="frame-src">
+            <values>
+                <value id="oneshell-api" type="host">https://api.oneshell.in</value>
+                <value id="oneshell-api-qa" type="host">https://apiqa.oneshell.in</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

@@ -1,0 +1,14 @@
+<?php
+/**
+ * @var \OneShell\StockCheck\Block\StockCheck $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$widget = ['OneShell_StockCheck/js/stock-check' => $block->getWidgetConfig()];
+?>
+<div class="oneshell-stockcheck">
+    <button type="button"
+            class="action secondary oneshell-stockcheck-button"
+            data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode($widget, JSON_UNESCAPED_SLASHES)) ?>'>
+        <span><?= $escaper->escapeHtml(__($block->getButtonLabel())) ?></span>
+    </button>
+</div>
